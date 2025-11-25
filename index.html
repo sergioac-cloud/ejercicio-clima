@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App Pro</title>
+    
+    <!-- Vinculamos nuestro CSS estilo Glassmorphism -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Fuente moderna 'Inter' desde Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Script con 'defer' para que cargue al final -->
+    <script defer src="script.js"></script>
+</head>
+<body>
+
+    <main class="weather-container">
+        <h1>☁️ Clima Dashboard</h1>
+
+        <div class="card">
+            <!-- Sección de Formulario -->
+            <div class="form">
+                <div class="input-group">
+                    <label for="latitude-input">Latitud</label>
+                    <input type="number" id="latitude-input" placeholder="Ej. 19.43" value="25.666815">
+                </div>
+
+                <div class="input-group">
+                    <label for="longitude-input">Longitud</label>
+                    <input type="number" id="longitude-input" placeholder="Ej. -99.13" value="-100.28233">
+                </div>
+                
+                <div class="button-group">
+                    <button onclick="handleFetchClick()" class="btn-primary">Consultar Clima</button>
+                    <button onclick="getLocation()" class="btn-secondary">📍 Usar mi ubicación actual</button>
+                </div>
+            </div>
+
+            <!-- Mensaje de carga -->
+            <div id="loading" class="hidden">Consultando satélites... 🛰️</div>
+
+            <!-- Sección de Resultados -->
+            <div id="results" class="results-container hidden">
+                
+                <!-- 1. Temperatura (Primero para que salga gigante) -->
+                <div class="result-item main-temp">
+                    <span class="label">Temperatura</span>
+                    <span class="value"><span id="temp-display">--</span>°C</span>
+                </div>
+
+                <!-- 2. Condición del cielo -->
+                <div class="result-item">
+                    <span class="label">Condición</span>
+                    <!-- Aquí el JS pondrá texto como "Cielo Despejado" -->
+                    <span class="value" id="condition-display">--</span>
+                </div>
+
+                <!-- 3. Velocidad del viento -->
+                <div class="result-item">
+                    <span class="label">Viento</span>
+                    <span class="value"><span id="wind-display">--</span> km/h</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>
